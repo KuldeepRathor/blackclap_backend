@@ -1,9 +1,11 @@
 import uuid
+from datetime import datetime
 
-from sqlalchemy import ForeignKey, String, UniqueConstraint
+from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app.modules.admin import models as _admin_models  # noqa: F401 (FK target)
 from app.shared.models.base import BaseModel
 
 
@@ -46,9 +48,21 @@ class Report(BaseModel):
     )
     reason: Mapped[str] = mapped_column(String(30), nullable=False)
     details: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    # "pending" | "resolved" | "dismissed"
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, default="pending", index=True
     )
+    resolved_by: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("admin_users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    resolved_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    # "none" | "content_removed" | "user_banned"
+    resolution_action: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    admin_note: Mapped[str | None] = mapped_column(String(1000), nullable=True)
 
     def __repr__(self) -> str:
         return (

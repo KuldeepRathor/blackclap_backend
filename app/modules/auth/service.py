@@ -139,7 +139,7 @@ async def rotate_refresh_token(
         raise invalid
 
     user = await db.get(User, user_id)
-    if user is None:
+    if user is None or user.is_banned:
         raise invalid
     if not user.is_active:
         if is_within_grace_period(user):

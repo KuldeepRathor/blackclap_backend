@@ -57,6 +57,12 @@ class Settings(BaseSettings):
     # so a longer window here doesn't carry the same risk as on the access token.
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
 
+    # Admin panel — a SEPARATE signing key so an app-user token can never be
+    # accepted as an admin token (and vice versa). Required for admin routes;
+    # when unset, admin login is disabled. Generate the same way as above.
+    ADMIN_JWT_SECRET_KEY: Optional[str] = None
+    ADMIN_TOKEN_EXPIRE_MINUTES: int = 480  # no refresh token; admins re-login
+
     # Azure Blob Storage
     AZURE_STORAGE_CONNECTION_STRING: Optional[str] = None
     AZURE_STORAGE_ACCOUNT_NAME: Optional[str] = None

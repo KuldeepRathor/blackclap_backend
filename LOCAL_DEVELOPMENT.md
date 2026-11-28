@@ -167,6 +167,35 @@ http://localhost:8000/api/v1/docs
 
 ---
 
+## Admin Panel
+
+The admin panel UI lives in the website repo (`blackclap-website`, at `/admin`).
+It calls the `/api/v1/admin/*` routes in `app/modules/admin/`.
+
+- Admins are **separate accounts** in the `admin_users` table, not app users.
+- Admin tokens are signed with `ADMIN_JWT_SECRET_KEY`. It must differ from `JWT_SECRET_KEY`, and admin login returns 503 while it is unset. Generate it the same way as the JWT secret and add it to `ssot.{ENV}.env`.
+- Create an admin, or reset a password, with the command below. It prompts for the password.
+
+```bash
+ENV=development python scripts/create_admin.py --email you@blackclap.com --name "Your Name"
+```
+
+Banning a user sets `users.is_banned`, which is separate from `is_active`. `is_active=False` means the account was soft-deleted. A ban:
+- revokes all refresh tokens
+- retires push device tokens
+- returns 403 on login, refresh and authenticated routes
+- hides the profile from search
+
+Every admin mutation is recorded in `admin_audit_logs`.
+
+Tests (they use a separate `<db>_test` database on the same server):
+
+```bash
+ENV=development python -m pytest tests
+```
+
+---
+
 ## Database Migrations (Alembic)
 
 ```bash

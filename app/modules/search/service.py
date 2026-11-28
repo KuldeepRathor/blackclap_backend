@@ -65,6 +65,7 @@ async def search_users(
     stmt = select(User).where(
         User.deleted_at.is_(None),
         User.is_active.is_(True),
+        User.is_banned.is_(False),
         or_(
             User.username.ilike(ilike_pattern, escape="\\"),
             User.display_name.ilike(ilike_pattern, escape="\\"),

@@ -53,7 +53,7 @@ async def authenticate_websocket(websocket: WebSocket) -> Optional[User]:
         result = await db.execute(select(User).where(User.id == user_uuid))
         user = result.scalar_one_or_none()
 
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or user.is_banned:
         return None
 
     return user

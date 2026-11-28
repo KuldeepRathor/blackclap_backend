@@ -137,6 +137,11 @@ async def login(
             detail="Incorrect username/email or password",
         )
 
+    if user.is_banned:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Account suspended"
+        )
+
     if not user.is_active:
         # A soft-deleted account can be recovered by logging in within the grace
         # period; otherwise it stays locked (pending permanent deletion).
@@ -179,6 +184,11 @@ async def login_for_access_token(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Incorrect username/email or password",
+        )
+
+    if user.is_banned:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Account suspended"
         )
 
     if not user.is_active:
