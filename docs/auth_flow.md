@@ -30,9 +30,9 @@ Registers a new user in the system and automatically logs them in by returning t
 
 ```json
 {
-  "email": "cooldeep226@gmail.com",
-  "username": "Kuldeep",
-  "password": "strongpassword123"
+  "email": "user@example.com",
+  "username": "johndoe",
+  "password": "your-password-here"
 }
 ```
 
@@ -46,9 +46,9 @@ Returns tokens along with the user details.
   "token_type": "bearer",
   "user": {
     "id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-    "email": "cooldeep226@gmail.com",
-    "username": "Kuldeep",
-    "display_name": "Kuldeep",
+    "email": "user@example.com",
+    "username": "johndoe",
+    "display_name": "John Doe",
     "avatar_url": null,
     "bio": null,
     "is_active": true,
@@ -87,8 +87,8 @@ Authenticates a user via JSON payload.
 
 ```json
 {
-  "email_or_username": "cooldeep226@gmail.com",
-  "password": "strongpassword123"
+  "email_or_username": "user@example.com",
+  "password": "your-password-here"
 }
 ```
 
@@ -102,9 +102,9 @@ Returns tokens along with the user details.
   "token_type": "bearer",
   "user": {
     "id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-    "email": "cooldeep226@gmail.com",
-    "username": "Kuldeep",
-    "display_name": "Kuldeep",
+    "email": "user@example.com",
+    "username": "johndoe",
+    "display_name": "John Doe",
     "avatar_url": null,
     "bio": null,
     "is_active": true,

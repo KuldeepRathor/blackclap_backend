@@ -33,7 +33,7 @@ print(f"[*] Config: Loading env file from {env_file_path}")
 class Settings(BaseSettings):
     # App Config
     APP_NAME: str = "BlackClap"
-    DEBUG: bool = True
+    DEBUG: bool = False  # set DEBUG=True explicitly in development env files
     DATABASE_URL: str = "postgresql+asyncpg://user:password@localhost:5432/blackclap"
 
     # CORS — comma-separated list of allowed browser origins. The mobile app is

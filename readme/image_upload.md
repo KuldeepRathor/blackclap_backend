@@ -25,15 +25,15 @@ Response:
 
 ```json
 {
-  "upload_url": "https://blackclapmedia.blob.core.windows.net/...?sp=cw&sig=...",
-  "blob_url":   "https://blackclapmedia.blob.core.windows.net/...?sp=r&sig=...",
+  "upload_url": "https://<storage-account>.blob.core.windows.net/...?sp=cw&sig=...",
+  "blob_url":   "https://<storage-account>.blob.core.windows.net/...?sp=r&sig=...",
   "blob_name":  "profile_image/<user_id>/<uuid>.jpg",
   "content_type": "image/jpeg",
   "expires_in_seconds": 900
 }
 ```
 
-`upload_url` → write-only, 15 min expiry — PUT your file here  
+`upload_url` → write-only, 15 min expiry — PUT your file here
 `blob_url` → read-only, 5 year expiry — store this in DB / display in app
 
 ---
@@ -91,6 +91,6 @@ curl -X PATCH https://api.blackclap.com/api/v1/users/me \
 
 ```env
 AZURE_STORAGE_CONNECTION_STRING=DefaultEndpointsProtocol=https;AccountName=...;AccountKey=...
-AZURE_STORAGE_ACCOUNT_NAME=blackclapmedia
+AZURE_STORAGE_ACCOUNT_NAME=your-storage-account
 AZURE_SAS_EXPIRY_MINUTES=15
 ```

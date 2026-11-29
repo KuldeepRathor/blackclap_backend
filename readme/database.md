@@ -71,7 +71,7 @@ psql postgresql://user:password@localhost:5432/blackclap
 
 ```bash
 # Open tunnel
-ssh -L 5433:<db_host>:5432 azureuser@<AZURE_PUBLIC_IP> -N &
+ssh -L 5433:<db_host>:5432 <vm_user>@<vm_host> -N &
 
 # Connect
 psql postgresql://<user>:<pass>@localhost:5433/blackclap
