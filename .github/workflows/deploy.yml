@@ -44,27 +44,29 @@ jobs:
       cancel-in-progress: false
     runs-on: [self-hosted, blackclap-prod]
     environment: production
-    defaults:
-      run:
-        working-directory: /home/azureuser/apps/blackclap_backend
+    env:
+      # Relative to the runner user's home directory on the VM.
+      APP_DIR: apps/blackclap_backend
     steps:
       - name: Update code
         run: |
+          cd "$HOME/$APP_DIR"
           git fetch origin main
           git reset --hard origin/main
           git clean -fd
 
       - name: Build updated images
-        run: docker compose build
+        run: cd "$HOME/$APP_DIR" && docker compose build
 
       - name: Run database migrations
-        run: docker compose run --rm api alembic upgrade head
+        run: cd "$HOME/$APP_DIR" && docker compose run --rm api alembic upgrade head
 
       - name: Restart services
-        run: docker compose up -d --remove-orphans
+        run: cd "$HOME/$APP_DIR" && docker compose up -d --remove-orphans
 
       - name: Health check
         run: |
+          cd "$HOME/$APP_DIR"
           for i in $(seq 1 10); do
             if curl -fsS http://localhost:8000/api/v1/health; then
               echo ""

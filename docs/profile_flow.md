@@ -28,9 +28,9 @@ Returns full user profile details alongside current posting and social stats.
 ```json
 {
   "id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-  "email": "cooldeep226@gmail.com",
-  "username": "Kuldeep",
-  "display_name": "Kuldeep",
+  "email": "user@example.com",
+  "username": "johndoe",
+  "display_name": "John Doe",
   "avatar_url": null,
   "bio": "Mobile app developer building social monoliths.",
   "is_active": true,
@@ -60,10 +60,10 @@ Modifies the authenticated user's details. You can send any subset of the fields
 
 ```json
 {
-  "display_name": "Kuldeep Rathor",
-  "username": "Kuldeep",
+  "display_name": "John Doe",
+  "username": "johndoe",
   "bio": "Enthusiastic developer based in Mumbai.",
-  "email": "cooldeep226@gmail.com"
+  "email": "user@example.com"
 }
 ```
 
@@ -73,9 +73,9 @@ Returns the updated user profile response with updated fields.
 ```json
 {
   "id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-  "email": "cooldeep226@gmail.com",
-  "username": "Kuldeep",
-  "display_name": "Kuldeep Rathor",
+  "email": "user@example.com",
+  "username": "johndoe",
+  "display_name": "John Doe",
   "avatar_url": null,
   "bio": "Enthusiastic developer based in Mumbai.",
   "is_active": true,
