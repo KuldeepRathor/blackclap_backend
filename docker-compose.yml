@@ -1,11 +1,6 @@
 services:
   api:
-    # network: host applies to image BUILDS only (pip install), not to the
-    # running container. On the Azure VM, pip inside Docker's default build
-    # network times out reaching pypi.org while the host itself is fine.
-    build:
-      context: .
-      network: host
+    build: .
     ports:
       - "8000:8000"
     env_file:
@@ -33,9 +28,7 @@ services:
       - "6379:6379"
 
   worker:
-    build:
-      context: .
-      network: host
+    build: .
     command: celery -A app.workers.celery_app worker --loglevel=info
     env_file:
       - .env

@@ -1,10 +1,11 @@
-FROM python:3.12-slim
+# Pinned to bookworm: trixie (OpenSSL 3.5) sends a post-quantum TLS ClientHello
+# that fails to reach pypi.org from the Azure VM (SSL EOF during pip install).
+FROM python:3.12-slim-bookworm
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=off \
-    PIP_DISABLE_PIP_VERSION_CHECK=on \
-    PIP_DEFAULT_TIMEOUT=60
+    PIP_DISABLE_PIP_VERSION_CHECK=on
 
 WORKDIR /app
 
