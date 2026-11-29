@@ -3,11 +3,13 @@ name: CI / Deploy to Production
 on:
   push:
     branches: [main]
+  # PRs run only the lint job (GitHub-hosted). Deploy never runs for PRs.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: production-deploy
-  cancel-in-progress: false
+permissions:
+  contents: read
 
 jobs:
   checks:
@@ -36,6 +38,10 @@ jobs:
   deploy:
     name: Deploy to Azure VM
     needs: checks
+    if: github.event_name != 'pull_request'
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
     runs-on: [self-hosted, blackclap-prod]
     environment: production
     defaults:
